@@ -7,6 +7,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 
 import static org.testng.Assert.assertTrue;
 
@@ -17,7 +18,12 @@ public class GoogleSearchSteps {
     @Before
     public void setUp() {
         // Selenium Manager (built-in từ Selenium 4.6+) tự tải đúng ChromeDriver, không cần WebDriverManager
-        driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        if ("ci".equals(System.getenv("RUN_ENV"))) {
+            // Chạy headless trên GitHub Actions vì runner không có màn hình đồ họa
+            options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu", "--window-size=1920,1080");
+        }
+        driver = new ChromeDriver(options);
     }
 
     @Given("tôi mở trình duyệt")
